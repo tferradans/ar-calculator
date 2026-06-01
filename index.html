@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Aspect Ratio Calculator</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Free online calculator for finding out your perfect aspect ratio.">
+    <meta name="keywords" content="anamorphic, calculator, cinemascope, aspect ratio, filmmaking">
+    <meta name="author" content="Tito Ferradans">
+
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Cabin" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <meta name="theme-color" content="#11397a">
+</head>
+
+<body>
+    <div class="container">
+
+        <section id="section-shape-1">
+            <div class="main">
+
+                <div class="banner">
+                    <div class="title">Aspect Ratio Calculator</div>
+                    <div class="subtitle">Find your timeline and rescale settings for post production and delivery when using any aspect ratio.</div>
+                </div>
+
+                <table style="width:100%;">
+                    <tr>
+                        <td>
+                            <div class="tooltip">Final Frame Width
+                                <span class="tooltiptext">The width of your delivery format. 4K? Full HD? C4K?</span>
+                            </div>
+                            <select id="ffwPreset" class="preset" onchange="applyFFWPreset()">
+
+                                <option value="1920">HD</option>
+                                <option value="2048">2K DCI</option>
+                                <option value="3840" selected>UHD</option>
+                                <option value="4096">4K DCI</option>
+                                <option value="6144">6K DCI</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="tooltip" style="padding-left:20px;">Final Aspect Ratio</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="property">
+                                <input type="input" id="ffw" alt="frame width" value="3840" onblur="checkInt(event)">&nbsp;px
+                            </div>
+                        </td>
+                        <td>
+                            <div class="property">
+                                <input style="margin-left:20px;" type="input" id="finalAR" alt="final aspect ratio" value="2.4" onblur="checkMe(event)">&nbsp;: 1
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div class="tooltip">Anamorphic Squeeze
+                                <span class="tooltiptext">If using an anamorphic lens, insert here its squeeze factor. If not, keep "1.0".</span>
+                            </div>
+                            <select id="squeezePreset" class="preset" onchange="applySqueezePreset()">
+
+                                <option value="1.0" selected>1.0×</option>
+                                <option value="1.33">1.33×</option>
+                                <option value="1.5">1.5×</option>
+                                <option value="1.79">1.79×</option>
+                                <option value="2.0">2.0×</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="property">
+                                <input type="input" id="squeeze" alt="anamorphic squeeze" value="1.0" onblur="checkMe(event)">&nbsp;X
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr></tr>
+                    <tr>
+                        <td colspan="2" class="midTitle">
+                            <div class="tooltip">FOOTAGE SIZE
+                                <span class="tooltiptext">Your capture format size. If in doubt look up camera specs or footage file information.</span>
+                            </div>
+                            <select id="shotPreset" class="preset" onchange="applyShotPreset()">
+
+                                <option value="1920,1080">HD</option>
+                                <option value="2048,1080">2K DCI</option>
+                                <option value="3840,2160" selected>UHD</option>
+                                <option value="4096,2160">4K DCI</option>
+                                <option value="6144,3456">6K DCI</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="tooltip">Width</div>
+                        </td>
+                        <td>
+                            <div class="tooltip" style="padding-left:20px;">Height</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="property">
+                                <input type="input" id="shotW" alt="shot width" value="3840" onblur="checkInt(event)">&nbsp;px
+                            </div>
+                        </td>
+                        <td>
+                            <div class="property">
+                                <input style="margin-left:20px;" type="input" id="shotH" alt="shot height" value="2160" onblur="checkInt(event)">&nbsp;px
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Calculate button -->
+                <div class="property" style="padding:15px;">
+                    <button onclick="calculate()">Calculate</button>
+                    <div id="alert"></div>
+                </div>
+
+                <hr style="margin-top:30px;" width="90%">
+
+                <table style="width:100%;">
+                    <tr>
+                        <td colspan="2" class="midTitle">
+                            <div class="tooltip">TIMELINE SETTINGS
+                                <span class="tooltiptext">Use these values when creating your timeline in post-production.</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="tooltip">Width</div>
+                        </td>
+                        <td>
+                            <div class="tooltip" style="padding-left:20px;">Height</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="property">
+                                <input type="input" id="tlW" alt="timeline width" readonly>&nbsp;px
+                            </div>
+                        </td>
+                        <td>
+                            <div class="property">
+                                <input style="margin-left:20px;" type="input" id="tlH" alt="timeline height" readonly>&nbsp;px
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" height="25"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="midTitle">
+                            <div class="tooltip">FOOTAGE RESCALE
+                                <span class="tooltiptext">Go to the "scale" property of your clips on the timeline and apply these values for optimal footage use.</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="tooltip">Horizontal</div>
+                        </td>
+                        <td>
+                            <div class="tooltip" style="padding-left:20px;">Vertical</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="property">
+                                <input type="input" id="horiz" alt="horizontal" readonly>&nbsp;%
+                            </div>
+                        </td>
+                        <td>
+                            <div class="property">
+                                <input style="margin-left:20px;" type="input" id="vert" alt="vertical" readonly>&nbsp;%
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div id="warning"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div><canvas id="AR"></canvas></div>
+                            <div style="display:none;">
+                                <img id="strips" src="img/strips.jpg">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Paypal and Creative Commons -->
+    <div class="bottom">
+        <div id="paypal">
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                <input type="hidden" name="cmd" value="_s-xclick">
+                <input type="hidden" name="hosted_button_id" value="QD886JKT7YXFG">
+                <input id="paypalbutton" type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
+                <img alt="" border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1">
+            </form>
+        </div>
+
+        <span class="tooltip" style="margin-top:3px;font-weight:normal;">©2008-<span id="year"></span> TFerradans - all rights reserved</span>
+        <span class="tooltip" style="margin-top:0px;">Developed by Tito Ferradans<br>
+        <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-nd/4.0/80x15.png" /></a></span>
+    </div>
+
+    <script>
+        document.getElementById("year").innerHTML = new Date().getFullYear();
+    </script>
+
+    <script src="js/canvas.js"></script>
+    <script src="js/math.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+
+</body>
+</html>
